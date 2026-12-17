@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 02:07:37 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/17 07:06:07 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/17 15:51:32 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,14 +85,9 @@ t_list	*stack(int nb, char **av)
 				if (!content)
 					return (cleanup(head));
 				*content = ft_atoi(av[i]);
-				if (check_overflow(*content, av[i]) == 0)
+				if (check_overflow(*content, av[i]) == 0 || check_doublon(head, *content) == 0)
 				{
 					free(content);	
-					return (cleanup(head));
-				}
-				if (check_doublon(head, *content) == 0)
-				{
-					free(content);
 					return (cleanup(head));
 				}
 				new = ft_lstnew(content);

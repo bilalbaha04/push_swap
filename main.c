@@ -6,12 +6,11 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:27 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/17 06:59:45 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/17 16:45:41 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
 
 char check(char *str)
 {
@@ -39,26 +38,37 @@ int main(int ac, char **av)
 {
   	char	strategy;
 	t_list	*stack_A;
-	// t_list	*stack_B;
+	t_list	*stack_B;
 	int		i;
 	
 	if (ac < 2)
 		return (0);
 	i = 1;
-   	if (av[i][0] == '-')
+	strategy = 0;
+	stack_B = 0;
+	if (av[i][0] == '-')
 	{
 		strategy = check(av[i] + 1);
-		if (strategy == 's')
-			simple(ac - i++, av);
-		else if (strategy == 'm')
-			medium(ac - i++, av);
-		else if (strategy == 'c')
-			complex(ac - i++, av);
+		if (strategy != 0)
+		i++;
 	}
-	else
-		adaptive(ac - 1, av + i);
-	stack_A = stack(ac - 1, av + 1);
+	stack_A = stack(ac - i, av + i);
 	if (!stack_A)
+	{
 		ft_printf("Error\n");
+		return (0);	
+	}
+	if (strategy == 's')
+		simple(stack_A, stack_B);
+	else if (strategy == 'm')
+		medium(stack_A, stack_B);
+	else if (strategy == 'c')
+		complex(stack_A, stack_B);
+	else if (strategy == 'a')
+		adaptive(stack_A, stack_B);
+	else
+		adaptive(stack_A, stack_B);
+	cleanup(stack_A);
    return (0);
 }
+
