@@ -4,7 +4,7 @@ CC = cc
 
 CFLAGS = -Wall -Wextra -Werror 
 
-SRC = push_swap.c
+SRC = $(shell find "." -name "*.c")
 
 OBJS = $(SRC:.c=.o)
 
