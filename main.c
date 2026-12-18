@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:27 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/17 16:45:41 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/18 06:28:34 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,27 +48,28 @@ int main(int ac, char **av)
 	stack_B = 0;
 	if (av[i][0] == '-')
 	{
+		if (ft_memcmp(av[i] + 1, "--bench", ft_strlen(av[i])) == 0)
+			i++;
 		strategy = check(av[i] + 1);
 		if (strategy != 0)
 		i++;
 	}
+	if (i == 2 && ac == 2)
+		return (0);
 	stack_A = stack(ac - i, av + i);
 	if (!stack_A)
 	{
-		ft_printf("Error\n");
+		write(2 ,"Error\n", 6);
 		return (0);	
 	}
 	if (strategy == 's')
-		simple(stack_A, stack_B);
+		simple(&stack_A, &stack_B);
 	else if (strategy == 'm')
-		medium(stack_A, stack_B);
+		medium(&stack_A, &stack_B);
 	else if (strategy == 'c')
-		complex(stack_A, stack_B);
-	else if (strategy == 'a')
-		adaptive(stack_A, stack_B);
+		complex(&stack_A, &stack_B);
 	else
-		adaptive(stack_A, stack_B);
+		adaptive(&stack_A, &stack_B);
 	cleanup(stack_A);
    return (0);
 }
-

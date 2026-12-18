@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 02:07:37 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/17 15:51:32 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/18 05:30:54 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,16 +56,14 @@ int check_overflow(long d, char *s)
 	return (1);
 }
 
-t_list	*stack(int nb, char **av)
+int	check_arg(int nb, char **av, t_list **head)
 {
-	t_list	*head;
 	t_list	*new;
 	int		*content;
 	int		i;
 	int		j;
 
 	i = 0;
-	head = 0;
 	while (i < nb)
 	{
 		j = 0;
@@ -73,32 +71,60 @@ t_list	*stack(int nb, char **av)
 			j++;
 		else if (((av[i][j] == '-' || av[i][j] == '+') && ft_strlen(av[i]) < 2)
 			 || av[i][j] == 0)
-				return (cleanup(head));
+				return (0);
 		while (av[i][j])
 		{
 			if (ft_isdigit(av[i][j]) != 1)
-				return (cleanup(head));
+				return (0);
 			j++;
 			if (av[i][j] == 0)
 			{
 				content = malloc(sizeof(int));
 				if (!content)
-					return (cleanup(head));
+					return (0);
 				*content = ft_atoi(av[i]);
-				if (check_overflow(*content, av[i]) == 0 || check_doublon(head, *content) == 0)
+				if (check_overflow(*content, av[i]) == 0 || check_doublon(*head, *content) == 0)
 				{
 					free(content);	
-					return (cleanup(head));
+					return (0);
 				}
 				new = ft_lstnew(content);
 				if (!new)
 				{
 					free(content);
-					return (cleanup(head));
+					return (0);
 				}
-				ft_lstadd_back(&head, new);
+				ft_lstadd_back(head, new);
 			}
 		}
+		i++;
+	}
+	return (1);	
+}
+
+t_list	*stack(int nb, char **av)
+{
+	t_list	*head;
+	int		i;
+	char	**split_args;
+	int		num;
+
+	i = 0;
+	head = 0;
+	while (i < nb)
+	{
+		if (check_empty(av[i]) == 0)
+			return (cleanup(head));
+		split_args = ft_split(av[i], ' ');
+		if (!split_args)
+			return (cleanup(head));
+		num = count_arg(split_args);
+		if (check_arg(num, split_args, &head) == 0)
+		{
+			split_free(split_args, num);
+			return (cleanup(head));
+		}
+		split_free(split_args, num);
 		i++;
 	}
 	return (head);
