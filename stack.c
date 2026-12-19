@@ -13,12 +13,12 @@
 #include "push_swap.h"
 
 
-t_list	*cleanup(t_list *clean)
+t_stack	*cleanup(t_stack *clean)
 {
 	ft_lstclear(&clean, free);
 	return (0);
 }
-int	check_doublon(t_list *list, int content)
+int	check_doublon(t_stack *list, int content)
 {
 	while (list)
 	{
@@ -56,9 +56,9 @@ int check_overflow(long d, char *s)
 	return (1);
 }
 
-int	check_arg(int nb, char **av, t_list **head)
+int	check_arg(int nb, char **av, t_stack **head)
 {
-	t_list	*new;
+	t_stack	*new;
 	int		*content;
 	int		i;
 	int		j;
@@ -88,13 +88,13 @@ int	check_arg(int nb, char **av, t_list **head)
 					free(content);	
 					return (0);
 				}
-				new = ft_lstnew(content);
+				new = newstack(content);
 				if (!new)
 				{
 					free(content);
 					return (0);
 				}
-				ft_lstadd_back(head, new);
+				add_dblst(head, new);
 			}
 		}
 		i++;
@@ -102,9 +102,9 @@ int	check_arg(int nb, char **av, t_list **head)
 	return (1);	
 }
 
-t_list	*stack(int nb, char **av)
+t_stack	*add_stack(int nb, char **av)
 {
-	t_list	*head;
+	t_stack	*head;
 	int		i;
 	char	**split_args;
 	int		num;

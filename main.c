@@ -37,8 +37,8 @@ char check(char *str)
 int main(int ac, char **av)
 {
   	char	strategy;
-	t_list	*stack_A;
-	t_list	*stack_B;
+	stack	*stack_A;
+	stack	*stack_B;
 	int		i;
 	
 	if (ac < 2)
