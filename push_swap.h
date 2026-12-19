@@ -6,27 +6,15 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:20 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/18 05:55:06 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/19 13:02:57 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "libft/ft_printf/ft_printf.h"
 # include "libft/libft.h"
 
-
-void				simple(t_list **a, t_list **b);
-void				medium(t_list **a, t_list **b);
-void				complex(t_list **a, t_list **b);
-void				adptive(t_list **a, t_list **b);
-t_stack				*add_stack(int nb, char **av);
-t_stack				*cleanup(t_stack*clean);
-int					count_arg(char **arg);
-int					check_arg(int nb, char **av, t_stack**head);
-void				split_free(char **s, size_t j);
-int					check_empty(char *str);
 
 typedef struct s_stack
 {
@@ -35,5 +23,18 @@ typedef struct s_stack
 	struct s_stack	*next;
 	struct s_stack	*back;
 }	t_stack;
+
+void				simple(t_stack **a, t_stack **b);
+void				medium(t_stack **a, t_stack **b);
+void				complex(t_stack **a, t_stack **b);
+void 				adaptive(t_stack **a, t_stack **b);
+t_stack				*add_stack(int nb, char **av);
+int					count_arg(char **arg);
+int					check_arg(int nb, char **av, t_stack**head);
+void				split_free(char **s, size_t j);
+int					check_empty(char *str);
+void				add_dblst(t_stack **head, t_stack *node);
+t_stack				*newstack(int content);
+t_stack				*stack_clear(t_stack *head);
 
 #endif

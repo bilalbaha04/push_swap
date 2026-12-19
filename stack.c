@@ -6,23 +6,18 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 02:07:37 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/18 05:30:54 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/19 06:23:29 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
 
-t_stack	*cleanup(t_stack *clean)
-{
-	ft_lstclear(&clean, free);
-	return (0);
-}
 int	check_doublon(t_stack *list, int content)
 {
 	while (list)
 	{
-		if (*(int *)list->content == content)
+		if (list->content == content)
 			return (0);
 		list = list->next;
 	}
@@ -59,7 +54,7 @@ int check_overflow(long d, char *s)
 int	check_arg(int nb, char **av, t_stack **head)
 {
 	t_stack	*new;
-	int		*content;
+	int		content;
 	int		i;
 	int		j;
 
@@ -79,21 +74,12 @@ int	check_arg(int nb, char **av, t_stack **head)
 			j++;
 			if (av[i][j] == 0)
 			{
-				content = malloc(sizeof(int));
-				if (!content)
+				content = ft_atoi(av[i]);
+				if (check_overflow(content, av[i]) == 0 || check_doublon(*head, content) == 0)
 					return (0);
-				*content = ft_atoi(av[i]);
-				if (check_overflow(*content, av[i]) == 0 || check_doublon(*head, *content) == 0)
-				{
-					free(content);	
-					return (0);
-				}
 				new = newstack(content);
 				if (!new)
-				{
-					free(content);
 					return (0);
-				}
 				add_dblst(head, new);
 			}
 		}
@@ -114,15 +100,15 @@ t_stack	*add_stack(int nb, char **av)
 	while (i < nb)
 	{
 		if (check_empty(av[i]) == 0)
-			return (cleanup(head));
+			return (stack_clear(head));
 		split_args = ft_split(av[i], ' ');
 		if (!split_args)
-			return (cleanup(head));
+			return (stack_clear(head));
 		num = count_arg(split_args);
 		if (check_arg(num, split_args, &head) == 0)
 		{
 			split_free(split_args, num);
-			return (cleanup(head));
+			return (stack_clear(head));
 		}
 		split_free(split_args, num);
 		i++;

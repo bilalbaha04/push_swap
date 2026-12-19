@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:27 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/18 06:28:34 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/19 12:57:27 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,31 +14,34 @@
 
 char check(char *str)
 {
-	int	i;
-
-	i = 0;
-	if (str[i] == '-' && str[i+1] == 's' && str[i+2] == 'i' && str[i+3] == 'm'
-		&& str[i+4] == 'p' && str[i+5] == 'l' && str[i+6] == 'e' && str[i+7] == 0)
+	if ((ft_memcmp(str, "--simple", ft_strlen(str)) == 0) && ft_strlen(str) == 8)
 		return ('s');
-	else if (str[i] == '-' && str[i+1] == 'm' && str[i+2] == 'e' && str[i+3] == 'd'
-		&& str[i+4] == 'i' && str[i+5] == 'u' && str[i+6] == 'm' && str[i+7] == 0)
+	else if ((ft_memcmp(str, "--medium", ft_strlen(str)) == 0) && ft_strlen(str) == 8)
 		return ('m');
-	else if (str[i] == '-' && str[i+1] == 'c' && str[i+2] == 'o' && str[i+3] == 'm'
-		&& str[i+4] == 'p' && str[i+5] == 'l' && str[i+6] == 'e' && str[i+7] == 'x'
-			&& str[i+8] == 0)
+	else if ((ft_memcmp(str, "--complex", ft_strlen(str)) == 0) && ft_strlen(str) == 9)
 		return ('c');
-	else if (str[i] == '-' && str[i+1] == 'a' && str[i+2] == 'd' && str[i+3] == 'a'
-			&& str[i+4] == 'p' && str[i+5] == 't' && str[i+6] == 'i'
-				&& str[i+7] == 'v' && str[i+8] == 'e' && str[i+9] == 0)
+	else if ((ft_memcmp(str, "--adaptive", ft_strlen(str)) == 0) && ft_strlen(str) == 10)
 		return ('a');
-	return (0);
+	else if ((ft_memcmp(str, "--bench", ft_strlen(str)) == 0) && ft_strlen(str) == 7)
+		return ('b');
+	return ('f');
+}
+
+void	swap(char *a, char *b)
+{
+	char	swap;
+
+	swap = *b;
+	*b = *a;
+	*a = swap;
 }
 
 int main(int ac, char **av)
 {
   	char	strategy;
-	stack	*stack_A;
-	stack	*stack_B;
+	char	bench;
+	t_stack	*stack_A;
+	t_stack	*stack_B;
 	int		i;
 	
 	if (ac < 2)
@@ -46,17 +49,37 @@ int main(int ac, char **av)
 	i = 1;
 	strategy = 0;
 	stack_B = 0;
+	bench = 'f';
 	if (av[i][0] == '-')
 	{
-		if (ft_memcmp(av[i] + 1, "--bench", ft_strlen(av[i])) == 0)
+		bench = check(av[i]);
+		if (bench != 'f')
+		{
 			i++;
-		strategy = check(av[i] + 1);
-		if (strategy != 0)
-		i++;
+			if (i == 2 && ac == 2)
+				return (0);
+
+			if (av[i][0] == '-')
+			{
+				strategy = check(av[i]);
+				if (strategy != 'f' && strategy != bench)
+				i++;
+				if (i == 3 && ac == 3)
+				return (0);
+				if (strategy == 'b')
+					swap(&bench, &strategy);
+				if (bench != 'b' && strategy != 'f')
+				{
+					ft_putstr_fd("Error\n", 2);
+					return (0);
+				}
+			}
+		}
+		if (bench != 'b')
+			strategy = bench;
 	}
-	if (i == 2 && ac == 2)
-		return (0);
-	stack_A = stack(ac - i, av + i);
+	
+	stack_A = add_stack(ac - i, av + i);
 	if (!stack_A)
 	{
 		write(2 ,"Error\n", 6);
@@ -70,6 +93,7 @@ int main(int ac, char **av)
 		complex(&stack_A, &stack_B);
 	else
 		adaptive(&stack_A, &stack_B);
-	cleanup(stack_A);
+	stack_clear(stack_A);
+	stack_clear(stack_B);
    return (0);
 }
