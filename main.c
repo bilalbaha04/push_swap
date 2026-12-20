@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:27 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/19 12:57:27 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/20 15:18:14 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,9 +63,9 @@ int main(int ac, char **av)
 			{
 				strategy = check(av[i]);
 				if (strategy != 'f' && strategy != bench)
-				i++;
+					i++;
 				if (i == 3 && ac == 3)
-				return (0);
+					return (0);
 				if (strategy == 'b')
 					swap(&bench, &strategy);
 				if (bench != 'b' && strategy != 'f')
@@ -85,15 +85,15 @@ int main(int ac, char **av)
 		write(2 ,"Error\n", 6);
 		return (0);	
 	}
-	if (strategy == 's')
-		simple(&stack_A, &stack_B);
-	else if (strategy == 'm')
-		medium(&stack_A, &stack_B);
-	else if (strategy == 'c')
-		complex(&stack_A, &stack_B);
-	else
-		adaptive(&stack_A, &stack_B);
+	// if (strategy == 's')
+	// 	simple(&stack_A, &stack_B);
+	// else if (strategy == 'm')
+	// 	medium(&stack_A, &stack_B);
+	// else if (strategy == 'c')
+	// 	complex(&stack_A, &stack_B);
+	// else
+	// 	adaptive(&stack_A, &stack_B);
 	stack_clear(stack_A);
-	stack_clear(stack_B);
+	// stack_clear(stack_B);
    return (0);
 }

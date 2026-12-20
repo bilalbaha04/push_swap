@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:20 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/19 13:02:57 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/20 14:04:10 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,9 @@
 # define PUSH_SWAP_H
 
 # include "libft/libft.h"
+
+
+# include <stdio.h>
 
 
 typedef struct s_stack
@@ -36,5 +39,13 @@ int					check_empty(char *str);
 void				add_dblst(t_stack **head, t_stack *node);
 t_stack				*newstack(int content);
 t_stack				*stack_clear(t_stack *head);
+t_stack				*swap_nodes(t_stack *a, int content);
+int					count_nodes(t_stack *lst);
+void				dblstadd_front(t_stack **lst, t_stack *new);
+
+
+
+void    print_stack(t_stack *lst);
+
 
 #endif

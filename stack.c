@@ -6,10 +6,10 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 02:07:37 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/19 06:23:29 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/20 15:11:19 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
- 
+
 #include "push_swap.h"
 
 
@@ -24,11 +24,13 @@ int	check_doublon(t_stack *list, int content)
 	return (1);
 }
 
-int check_overflow(long d, char *s)
+int check_overflow(int nb, char *s)
 {
 	int	len;
 	int	i;
-	
+	long	d;
+
+	d = nb;
 	i = 0;
 	len = ft_strlen(s) - 1;
 	if ((d < 0 && s[0] != '-') || (d > 0 && s[0] == '-'))
@@ -94,7 +96,7 @@ t_stack	*add_stack(int nb, char **av)
 	int		i;
 	char	**split_args;
 	int		num;
-
+	
 	i = 0;
 	head = 0;
 	while (i < nb)
@@ -114,4 +116,8 @@ t_stack	*add_stack(int nb, char **av)
 		i++;
 	}
 	return (head);
+}
+int main()
+{
+	printf("%d\n", check_overflow(-2147483648, "-000002147483648"));
 }
