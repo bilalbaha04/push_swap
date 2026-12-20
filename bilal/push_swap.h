@@ -1,0 +1,51 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/17 01:07:20 by bbaha             #+#    #+#             */
+/*   Updated: 2026/12/20 17:34:27 by bbaha            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+# include "libft/libft.h"
+
+
+# include <stdio.h>
+
+
+typedef struct s_stack
+{
+	int   			content;
+	int   			index;
+	struct s_stack	*next;
+	struct s_stack	*back;
+}	t_stack;
+
+void				simple(t_stack **a, t_stack **b);
+void				medium(t_stack **a, t_stack **b);
+void				complex(t_stack **a, t_stack **b);
+void 				adaptive(t_stack **a, t_stack **b);
+t_stack				*add_stack(int nb, char **av);
+int					count_arg(char **arg);
+int					check_arg(int nb, char **av, t_stack**head);
+void				split_free(char **s, size_t j);
+int					check_empty(char *str);
+void				add_dblst(t_stack **head, t_stack *node);
+t_stack				*newstack(int content);
+t_stack				*stack_clear(t_stack *head);
+t_stack				*push_rra(t_stack *stack);
+int					count_nodes(t_stack *lst);
+void				dblstadd_front(t_stack **lst, t_stack *new);
+
+
+
+void    print_stack(t_stack *lst);
+
+
+#endif
