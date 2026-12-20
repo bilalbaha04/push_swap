@@ -90,3 +90,68 @@ int rr(t_stack **a, t_stack **b)
 
 // 	printf("%d times\n", i);
 // }
+
+// this my func push a write by alae
+int ra(t_stack **head)
+{
+	t_stack *start;
+	t_stack *old_head;
+	t_stack *new_head;
+	t_stack *last;
+	if(!head || !*head || !(*head)->next)
+		return(0);
+	
+	old_head = *head;
+	new_head = old_head->next;
+	start = *head;
+	while (start->next != NULL)
+		start = start->next;
+	last = start;
+		
+	old_head->next = NULL;
+	old_head->back = last;
+	last->next = old_head;
+	new_head->back = NULL;
+	*head = new_head;
+	return(1);
+}
+
+// this write by me alae 
+int rra(t_stack **head)
+{
+    t_stack *start;
+    t_stack *last;
+    t_stack *before_last;
+    t_stack *old_head;
+
+	if(!head || !*head || !(*head)->next)
+		return(0);
+	start = *head;
+	while (start->next != NULL)
+		start = start->next;
+	last = start;
+	old_head = *head;
+	before_last = last->back;
+	
+	last->next = old_head;
+	last->back = NULL;
+	old_head->back = last;
+	before_last->next = NULL;
+	*head = last;
+	return(1);
+	
+}
+
+#include <stdio.h>
+int main()
+{
+	t_stack *node;
+	node = newstack(1);
+	add_dblst(&node,newstack(2));
+	add_dblst(&node,newstack(3));
+	add_dblst(&node,newstack(4));
+	rra(&node);
+
+	print_stack(node);
+
+}

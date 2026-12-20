@@ -65,7 +65,7 @@ void    print_stack(t_stack *lst)
     i = 0;
     while (lst)
     {
-        // printf("stack %d = %d address is %p\n",i, lst->content, lst);
+        printf("stack %d = %d address is %p\n",i, lst->content, lst);
         i++;
         lst = lst->next;
     }
