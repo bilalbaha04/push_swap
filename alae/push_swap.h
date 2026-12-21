@@ -42,6 +42,10 @@ t_stack				*stack_clear(t_stack *head);
 t_stack				*swap_nodes(t_stack *a, int content);
 int					count_nodes(t_stack *lst);
 void				dblstadd_front(t_stack **lst, t_stack *new);
+int pa(t_stack **stack_a, t_stack **stack_b);
+int call_pa_pb(t_stack **src, t_stack **dest);
+int rra(t_stack **head);
+int rrr(t_stack **stack_a, t_stack **stack_b);
 
 
 

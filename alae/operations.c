@@ -12,87 +12,36 @@
 
 #include "push_swap.h"
 
-int pa(t_stack **a, t_stack **b)
+int call_pa_pb(t_stack **stack_a, t_stack **stack_b)
 {
-	int i;
-	int small;
-	int block;
-	t_stack	*node;
-	
-	if (!*b)
-		return (0);
-	block = 0;
-	i = 0;
-	while (block < 4)
-	{
-		i = 0;
-		small = (*a)->content;
-		node = *a;
-		while (node)
-		{
-			if ((node)->content < small)
-			{
-				small = (node)->content;
-				i++;
-			}
-			node = (node)->next;
-		}
-		if (!*b)
-			*b = swap_nodes(*a, small);
-		else
-		{	
-			while ((*b)->next)
-			{
-				printf("%d\n", (*b)->content);
-				*b = (*b)->next;
-			}
-		if (!*b)
-			return (0);
-		(*b)->next = swap_nodes(*a, small);
-		}
-	}
-	return (i);
+	t_stack *node_to_move;
+	if(!stack_a || !*stack_a)
+		return(0);
+	if(!stack_b || !*stack_b || !(*stack_b)->next)
+		return(0);
+	node_to_move = *stack_a;
+	*stack_a = node_to_move->next;
+	if(*stack_b)->back)
+		(*stack_b)->back = node_to_move;
+	node_to_move->back = NULL;
+	node_to_move->next = *stack_b;
+	*stack_b = node_to_move;
+	return(1);
+
 }
 
-int pb(t_stack **a, t_stack **b)
+int pa(t_stack **stack_a, t_stack **stack_b)
 {
-	a = 0;
-	b = 0;
-	return (0);
+	return(call_pa_pb(stack_a,stack_b));
 }
 
-int rr(t_stack **a, t_stack **b)
+int pb(t_stack **stack_b, t_stack **stack_a)
 {
-	a = 0;
-	b = 0;
-	return (0);
+	return(call_pa_pb(stack_b,stack_a));
 }
-// int main()
-// {
-//     t_stack *a;
-//     t_stack *b;
-    
-//     a = 0;
-//     b = newstack(48);
-// 	b->next = newstack(88);
-//     add_dblst(&a, newstack(100));
-//     add_dblst(&a, newstack(78));
-//     add_dblst(&a, newstack(36));
-//     add_dblst(&a, newstack(22));
-    
-//     print_stack(a);
-//     printf("\n");
-//     int i = pa(&a, &b);
-//     print_stack(b);   
-    
-//     printf("\n");
-//     print_stack(a);
 
-// 	printf("%d times\n", i);
-// }
-
-// this my func push a write by alae
-int ra(t_stack **head)
+// this my func push a write by alae this for ra and rb
+static int call_ra_rb(t_stack **head)
 {
 	t_stack *start;
 	t_stack *old_head;
@@ -115,9 +64,18 @@ int ra(t_stack **head)
 	*head = new_head;
 	return(1);
 }
+int ra(t_stack **head)
+{
+	return(call_ra_rb(head));
+}
 
-// this write by me alae 
-int rra(t_stack **head)
+int rb(t_stack **head)
+{
+	return(call_ra_rb(head));
+}
+
+// this write by me alae this for rra and rrb
+static int call_rra_rrb(t_stack **head)
 {
     t_stack *start;
     t_stack *last;
@@ -141,17 +99,87 @@ int rra(t_stack **head)
 	return(1);
 	
 }
+int rrb(t_stack **head)
+{
+	return(call_rra_rrb(head));
+}
+
+int rra(t_stack **head)
+{
+	return(call_rra_rrb(head));
+}
+// this write by alae this for sa and sb
+static int call_sa_sb(t_stack **head)
+{
+	t_stack *old_head;
+	t_stack *new_head;
+	if(!head || !*head || !(*head)->next)
+		return(0);
+	old_head = *head;
+	new_head = (*head)->next;
+	old_head->next = new_head->next;
+	if(old_head->next)
+		old_head->next->back = old_head; 
+	new_head->back = NULL;
+	new_head->next = old_head;
+	old_head->back = new_head;
+	*head = new_head;
+	return(1);
+}
+
+int sa(t_stack **head)
+{
+	return(call_sa_sb(head));
+}
+
+int sb(t_stack **head)
+{
+	return(call_sa_sb(head));
+}
+
+int rrr(t_stack **stack_a, t_stack **stack_b)
+{
+	int change;
+	change = 0;
+	change += rra(stack_a);
+	change += rrb(stack_b);
+	return(change > 0);
+}
+
+int rr(t_stack **stack_a, t_stack **stack_b)
+{
+	int change;
+	change = 0;
+	change += ra(stack_a);
+	change += rb(stack_b);
+
+	return(change > 0);
+}
+int ss(t_stack **stack_a, t_stack **stack_b)
+{
+	int change;
+	change = 0;
+	change += sa(stack_a);
+	change += sb(stack_b);
+	return(change > 0);
+}
 
 #include <stdio.h>
 int main()
 {
-	t_stack *node;
-	node = newstack(1);
-	add_dblst(&node,newstack(2));
-	add_dblst(&node,newstack(3));
-	add_dblst(&node,newstack(4));
-	rra(&node);
+	t_stack *stack_a;
+	t_stack *stack_b;
+	stack_a = newstack(1);
+	add_dblst(&stack_a,newstack(2));
+	add_dblst(&stack_a,newstack(3));
 
-	print_stack(node);
+	
+	pb(&stack_b,&stack_a);
+
+	print_stack(stack_b);
+	printf("this stack a\n");
+	print_stack(stack_b);
+	return(0);
 
 }
+

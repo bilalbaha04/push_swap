@@ -14,9 +14,9 @@
 
 void simple(t_stack **a, t_stack **b)
 {
-    a += 0;
+     a += 0;
     b +=0;
-    return;
+   return;
 }
 
 void medium(t_stack **a, t_stack **b)

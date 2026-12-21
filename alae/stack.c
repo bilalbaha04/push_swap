@@ -117,7 +117,3 @@ t_stack	*add_stack(int nb, char **av)
 	}
 	return (head);
 }
-int main()
-{
-	printf("%d\n", check_overflow(-2147483648, "-000002147483648"));
-}
