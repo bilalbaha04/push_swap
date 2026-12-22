@@ -12,34 +12,43 @@
 
 #include "push_swap.h"
 
+
 void simple(t_stack **a, t_stack **b)
 {
-    int small;
-    int count;
-    int position;
-    t_stack *save;
+//     int small;
+//     int count;
+//     int position;
+//     t_stack *save;
     
-    save = *a;
-    count = 0;
-    while (save)
-    {
-        small = save->content;
-        while (save->next)
-        {
-            if (save->content < small)
-            {
-                small = save->content;
-                position = count + 1;
-            }
-            save = save->next;
-            count++;
-        }
-        if (position > count / 2)
-        rra(&save);
-        save = *a;
-        *a = (*a)->next;
-        pb(&save, b);
-    }
+//     save = *a;
+//     count = 0;
+//     while (save)
+//     {
+//         small = save->content;
+//         while (save->next)
+//         {
+//             if (save->content < small)
+//             {
+//                 small = save->content;
+//                 position = count + 1;
+//             }
+//             save = save->next;
+//             count++;
+//         }
+//         if (position > count / 2)
+//         rra(&save);
+//         save = *a;
+//         *a = (*a)->next;
+//         pb(&save, b);
+//     }
+
+
+// this main bilal
+
+
+
+
+
 }
 
 void medium(t_stack **a, t_stack **b)

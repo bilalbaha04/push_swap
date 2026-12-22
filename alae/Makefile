@@ -2,7 +2,7 @@ NAME = push_swap.a
 
 CC = cc
 
-CFLAGS = -Wall -Wextra -Werror 
+CFLAGS = -Wall -Wextra 
 
 SRC = $(shell find "." -name "*.c")
 

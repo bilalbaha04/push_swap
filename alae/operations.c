@@ -156,24 +156,25 @@ int ss(t_stack **stack_a, t_stack **stack_b)
 	return(change > 0);
 }
 
-// #include <stdio.h>
-// int main()
-// {
-// 	t_stack *stack_a;
-// 	t_stack *stack_b;
-// 	stack_a = newstack(1);
-// 	add_dblst(&stack_a,newstack(2));
-// 	add_dblst(&stack_a,newstack(3));
-// 	add_dblst(&stack_a,newstack(10));
-// 	add_dblst(&stack_a,newstack(20));
+#include <stdio.h>
+int main()
+{
+	t_stack *stack_a;
+	t_stack *stack_b;
+	stack_a = newstack(1);
+	add_dblst(&stack_a,newstack(2));
+	add_dblst(&stack_a,newstack(3));
+	add_dblst(&stack_a,newstack(10));
+	add_dblst(&stack_a,newstack(20));
 
+	//stack_b = newstack(100);
 	
-// 	pb(&stack_a,&stack_b);
-// 	printf("this's stack a\n");
-// 	print_stack(stack_a);
-// 	printf("\nthis's stack b\n");
-// 	print_stack(stack_b);
-// 	return(0);
+	pb(&stack_a,&stack_b);
+	printf("this's stack a\n");
+	print_stack(stack_a);
+	printf("\nthis's stack b\n");
+	print_stack(stack_b);
+	return(0);
 
-// }
+}
 
