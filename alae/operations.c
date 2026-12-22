@@ -12,32 +12,32 @@
 
 #include "push_swap.h"
 
-int call_pa_pb(t_stack **stack_a, t_stack **stack_b)
+int call_pa_pb(t_stack **from, t_stack **to)
 {
-	t_stack *node_to_move;
-	if(!stack_a || !*stack_a)
-		return(0);
-	if(!stack_b || !*stack_b || !(*stack_b)->next)
-		return(0);
-	node_to_move = *stack_a;
-	*stack_a = node_to_move->next;
-	if(*stack_b)->back)
-		(*stack_b)->back = node_to_move;
-	node_to_move->back = NULL;
-	node_to_move->next = *stack_b;
-	*stack_b = node_to_move;
-	return(1);
+	//sat sefy rany qadit hed l'function wlat khdama.
+	t_stack *swap_node;
 
+	if(!from || !*from || !to)
+		return(0);
+	swap_node = *from;
+	*from = swap_node->next;
+	if((*from))
+		(*from)->back = NULL;
+	swap_node->next = *to;
+	if (*to)
+		(*to)->back = swap_node;
+	*to = swap_node;
+	return(1);
 }
 
 int pa(t_stack **stack_a, t_stack **stack_b)
 {
-	return(call_pa_pb(stack_a,stack_b));
+	return(call_pa_pb(stack_b, stack_a));
 }
 
-int pb(t_stack **stack_b, t_stack **stack_a)
+int pb(t_stack **stack_a, t_stack **stack_b)
 {
-	return(call_pa_pb(stack_b,stack_a));
+	return(call_pa_pb(stack_a,stack_b));
 }
 
 // this my func push a write by alae this for ra and rb
@@ -164,22 +164,24 @@ int ss(t_stack **stack_a, t_stack **stack_b)
 	return(change > 0);
 }
 
-#include <stdio.h>
-int main()
-{
-	t_stack *stack_a;
-	t_stack *stack_b;
-	stack_a = newstack(1);
-	add_dblst(&stack_a,newstack(2));
-	add_dblst(&stack_a,newstack(3));
+// #include <stdio.h>
+// int main()
+// {
+// 	t_stack *stack_a;
+// 	t_stack *stack_b;
+// 	stack_a = newstack(1);
+// 	add_dblst(&stack_a,newstack(2));
+// 	add_dblst(&stack_a,newstack(3));
+// 	add_dblst(&stack_a,newstack(10));
+// 	add_dblst(&stack_a,newstack(20));
 
 	
-	pb(&stack_b,&stack_a);
+// 	pb(&stack_a,&stack_b);
+// 	printf("this's stack a\n");
+// 	print_stack(stack_a);
+// 	printf("\nthis's stack b\n");
+// 	print_stack(stack_b);
+// 	return(0);
 
-	print_stack(stack_b);
-	printf("this stack a\n");
-	print_stack(stack_b);
-	return(0);
-
-}
+// }
 
