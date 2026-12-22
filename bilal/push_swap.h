@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:20 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/20 17:34:27 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/22 10:37:21 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,21 @@ int					check_empty(char *str);
 void				add_dblst(t_stack **head, t_stack *node);
 t_stack				*newstack(int content);
 t_stack				*stack_clear(t_stack *head);
-t_stack				*push_rra(t_stack *stack);
+t_stack				*swap_nodes(t_stack *a, int content);
 int					count_nodes(t_stack *lst);
 void				dblstadd_front(t_stack **lst, t_stack *new);
+int 				pa(t_stack **stack_a, t_stack **stack_b);
+int 				pb(t_stack **stack_a, t_stack **stack_b);
+int 				call_pa_pb(t_stack **from, t_stack **to);
+int 				rra(t_stack **head);
+int 				rrr(t_stack **stack_a, t_stack **stack_b);
+int 				ra(t_stack **head);
+int 				rb(t_stack **head);
+int 				rra(t_stack **head);
+int 				rrb(t_stack **head);
+int					chunk_count(t_stack **stack, int *size);
+
+
 
 
 

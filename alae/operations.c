@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 08:10:58 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/20 15:18:06 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/22 12:32:40 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int call_pa_pb(t_stack **from, t_stack **to)
 {
-	//sat sefy rany qadit hed l'function wlat khdama.
+	//sat sefy rany fixet hed l'function wlat khdama.
 	t_stack *swap_node;
 
 	if(!from || !*from || !to)
@@ -74,31 +74,23 @@ int rb(t_stack **head)
 	return(call_ra_rb(head));
 }
 
-// this write by me alae this for rra and rrb
-static int call_rra_rrb(t_stack **head)
+// bro rah khtasert hed l'function testitha ou khdama 100%. 
+static	int	call_rra_rrb(t_stack **head)
 {
-    t_stack *start;
-    t_stack *last;
-    t_stack *before_last;
-    t_stack *old_head;
+	t_stack *last;
+	t_stack	*befor_back;
 
-	if(!head || !*head || !(*head)->next)
-		return(0);
-	start = *head;
-	while (start->next != NULL)
-		start = start->next;
-	last = start;
-	old_head = *head;
-	before_last = last->back;
-	
-	last->next = old_head;
-	last->back = NULL;
-	old_head->back = last;
-	before_last->next = NULL;
-	*head = last;
-	return(1);
-	
+	if (!head || !*head || !(*head)->next)
+		return (0);
+	last = *head;
+	while (last->next)
+		last = last->next;
+	befor_back = last->back;
+	befor_back->next = 0;
+	last->back = 0;
+	return(call_pa_pb(&last, head));
 }
+
 int rrb(t_stack **head)
 {
 	return(call_rra_rrb(head));

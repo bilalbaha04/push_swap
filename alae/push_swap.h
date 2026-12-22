@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:20 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/20 14:04:10 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/22 10:37:21 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,13 @@ int 				pb(t_stack **stack_a, t_stack **stack_b);
 int 				call_pa_pb(t_stack **from, t_stack **to);
 int 				rra(t_stack **head);
 int 				rrr(t_stack **stack_a, t_stack **stack_b);
+int 				ra(t_stack **head);
+int 				rb(t_stack **head);
+int 				rra(t_stack **head);
+int 				rrb(t_stack **head);
+int					chunk_count(t_stack **stack, int *size);
+
+
 
 
 

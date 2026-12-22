@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:27 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/20 15:18:14 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/22 06:38:08 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,11 +96,7 @@ int main(int ac, char **av)
 	printf("stack a befor operation \n");
 	print_stack(stack_A),
 	printf("\nstack b \n");
-	pb(&stack_A,&stack_B);
-	// pb(&stack_A,&stack_B);
-	// pb(&stack_A,&stack_B);
-	// pa(&stack_A,&stack_B);
-	print_stack(stack_B);
+	rra(&stack_A);
 	printf("\nstack a after operation \n");
 	print_stack(stack_A);
 	stack_clear(stack_A);
