@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 08:10:58 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/25 11:59:58 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/25 18:22:23 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ static int call_ra_rb(t_stack **head)
 }
 int ra(t_stack **head)
 {
-	if (call_ra_rb(head) == 0)
+	if (!call_ra_rb(head))
 		return (0);
 	ft_printf("ra\n");
 	return(1);
@@ -80,7 +80,7 @@ int ra(t_stack **head)
 
 int rb(t_stack **head)
 {
-	if (call_ra_rb(head) == 0)
+	if (!call_ra_rb(head))
 		return (0);
 	ft_printf("rb\n");
 	return(1);
