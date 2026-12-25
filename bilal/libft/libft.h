@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbaha <bbaha@student.42.fr>                +#+  +:+       +#+        */
+/*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 13:39:21 by bbaha             #+#    #+#             */
-/*   Updated: 2026/11/09 22:02:38 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/25 11:52:06 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+# include "ft_printf/ft_printf.h"
 
 size_t				ft_strlen(const char *s);
 int					ft_isalpha(int c);

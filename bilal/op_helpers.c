@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 08:36:18 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/22 06:43:31 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/25 08:23:31 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ void    print_stack(t_stack *lst)
     i = 0;
     while (lst)
     {
-        printf("stack %d = %d address is %p\n",i, lst->content, lst);
+        printf("stack %d = %d address is %p, index[%d]\n",i, lst->content, lst, lst->index);
         i++;
         lst = lst->next;
     }

@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 08:10:58 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/22 06:52:27 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/25 11:59:58 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,12 +32,18 @@ int call_pa_pb(t_stack **from, t_stack **to)
 
 int pa(t_stack **stack_a, t_stack **stack_b)
 {
-	return(call_pa_pb(stack_b, stack_a));
+	if (call_pa_pb(stack_b, stack_a) == 0)
+		return (0);
+	ft_printf("pa\n");
+	return(1);
 }
 
 int pb(t_stack **stack_a, t_stack **stack_b)
 {
-	return(call_pa_pb(stack_a,stack_b));
+	if (call_pa_pb(stack_a, stack_b) == 0)
+		return (0);
+	ft_printf("pb\n");
+	return(1);
 }
 
 // this my func push a write by alae this for ra and rb
@@ -66,12 +72,18 @@ static int call_ra_rb(t_stack **head)
 }
 int ra(t_stack **head)
 {
-	return(call_ra_rb(head));
+	if (call_ra_rb(head) == 0)
+		return (0);
+	ft_printf("ra\n");
+	return(1);
 }
 
 int rb(t_stack **head)
 {
-	return(call_ra_rb(head));
+	if (call_ra_rb(head) == 0)
+		return (0);
+	ft_printf("rb\n");
+	return(1);
 }
 
 // this write by me alae this for rra and rrb

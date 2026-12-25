@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:27 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/22 06:38:08 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/25 16:36:30 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,11 +93,6 @@ int main(int ac, char **av)
 		complex(&stack_A, &stack_B);
 	else
 		adaptive(&stack_A, &stack_B);
-	printf("stack a befor operation \n");
-	print_stack(stack_A),
-	printf("\nstack b \n");
-	rra(&stack_A);
-	printf("\nstack a after operation \n");
 	print_stack(stack_A);
 	stack_clear(stack_A);
 	stack_clear(stack_B);

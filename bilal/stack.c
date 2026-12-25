@@ -6,12 +6,11 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 02:07:37 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/20 15:11:19 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/25 08:26:01 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
 
 int	check_doublon(t_stack *list, int content)
 {
