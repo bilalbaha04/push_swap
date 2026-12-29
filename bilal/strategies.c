@@ -6,13 +6,13 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:14 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/29 01:48:34 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/29 03:40:36 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void simple(t_stack **a, t_stack **b)
+int simple(t_stack **a, t_stack **b)
 {
 	int small;
 	int count;
@@ -40,6 +40,7 @@ void simple(t_stack **a, t_stack **b)
 		*a = (*a)->next;
 		pb(&save, b);
 	}
+	return (1);
 }
 
 int	medium(t_stack **a, t_stack **b, int size)
@@ -105,29 +106,40 @@ int complex(t_stack **a, t_stack **b, int size)
 	return (1);
 }
 
-void adaptive(t_stack **a, t_stack **b)
+int adaptive(t_stack **a, t_stack **b, int size)
 {
-	a += 0;
-	b +=0;
-	return;
+	double	disorder;
+	
+	if (!a || !*a)
+		return (0);
+	disorder = compute_disorder(a);
+	if (disorder < 0.20)
+		return (simple(a, b));
+	else if (disorder >= 0.20 && disorder < 0.50)
+		return (medium(a, b, size));
+	else
+		return (complex(a , b, size));
 }
 
 // int main()
 // {
 // 	t_stack *a;
 // 	t_stack *b;
+// 	int size;
 // 	b = 0;
-// 	a = newstack(1454);
-// 	dblstadd_front(&a, newstack(0));
+// 	a = newstack(0);
+// 	dblstadd_front(&a, newstack(1));
+// 	dblstadd_front(&a, newstack(2));
+// 	dblstadd_front(&a, newstack(3));
+// 	dblstadd_front(&a, newstack(4));
 // 	dblstadd_front(&a, newstack(5));
-// 	dblstadd_front(&a, newstack(100));
-// 	dblstadd_front(&a, newstack(-14));
 // 	dblstadd_front(&a, newstack(6));
-// 	dblstadd_front(&a, newstack(848));
-// 	dblstadd_front(&a, newstack(15));
-// 	indexing(&a);
-// 	print_stack(a);
-// 	complex(&a, &b);
-// 	print_stack(a);
-// 	printf("%b %b %b %b %b %b\n", 3,4,5,6,7,8);
+// 	dblstadd_front(&a, newstack(7));
+// 	dblstadd_front(&a, newstack(8));
+// 	dblstadd_front(&a, newstack(9));
+// 	size = indexing(&a);
+// 	// print_stack(a);
+// 	// complex(&a, &b, size);
+// 	// print_stack(a);
+// 	printf("%f\n", compute_disorder(&a));
 // }

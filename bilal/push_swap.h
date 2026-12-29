@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:20 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/29 01:37:08 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/29 03:34:56 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,10 @@ typedef struct s_stack
 	struct s_stack	*back;
 }	t_stack;
 
-void				simple(t_stack **a, t_stack **b);
-int				medium(t_stack **a, t_stack **b, int size);
-int				complex(t_stack **a, t_stack **b, int size);
-void 				adaptive(t_stack **a, t_stack **b);
+int					simple(t_stack **a, t_stack **b);
+int					medium(t_stack **a, t_stack **b, int size);
+int					complex(t_stack **a, t_stack **b, int size);
+int 				adaptive(t_stack **a, t_stack **b);
 t_stack				*add_stack(int nb, char **av);
 int					count_arg(char **arg);
 int					check_arg(int nb, char **av, t_stack**head);
@@ -55,6 +55,7 @@ int					chunking(int size);
 int			   		push_b(t_stack **a, t_stack **b, int size);
 int					indexing(t_stack **head);
 int					count_bits(int size);
+double				compute_disorder(t_stack **a);
 
 
 
