@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:14 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/25 17:55:33 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/29 01:48:34 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,25 +42,22 @@ void simple(t_stack **a, t_stack **b)
 	}
 }
 
-int	medium(t_stack **a, t_stack **b)
+int	medium(t_stack **a, t_stack **b, int size)
 {
-	int		size;
 	int 	chunk;
 	int		count;
 	int		save_chunk;
 	t_stack *moving_a;
 	
-	chunk = chunking(a, &size);
+	chunk = chunking(size);
 	moving_a = *a;
 	count = 0;
 	save_chunk = chunk;
-	indexing(a);
-	while (moving_a)
+	while (*a)
 	{
 		if (moving_a->index < chunk)
 		{
-			*a = (*a)->next;
-			if (!pb(&moving_a, b))
+			if (!pb(a, b))
 				return (0);
 			count++;
 		}
@@ -79,11 +76,33 @@ int	medium(t_stack **a, t_stack **b)
 	return (1);
 }
 
-void complex(t_stack **a, t_stack **b)
+int complex(t_stack **a, t_stack **b, int size)
 {
-	a += 0;
-	b +=0;
-	return;
+	int		bits;
+	int		i;
+	int		j;
+	if (!a || !*a)
+		return (0);
+	bits = count_bits(size - 1);
+	i = 0;
+	while (i < bits)
+	{
+		j = 0;
+		while (j < size)
+		{
+			if (((*a)->index >> i) & 1)
+				ra(a);
+			else
+				pb(a,b);
+			j++;
+		}
+		while ((*b))
+		{
+			pa(a,b);
+		}
+		i++;
+	}
+	return (1);
 }
 
 void adaptive(t_stack **a, t_stack **b)
@@ -96,16 +115,19 @@ void adaptive(t_stack **a, t_stack **b)
 // int main()
 // {
 // 	t_stack *a;
-// 	// t_stack *b;
-
-// 	a = newstack(1);
-// 	dblstadd_front(&a, newstack(2));
-// 	dblstadd_front(&a, newstack(3));
-// 	dblstadd_front(&a, newstack(4));
+// 	t_stack *b;
+// 	b = 0;
+// 	a = newstack(1454);
+// 	dblstadd_front(&a, newstack(0));
 // 	dblstadd_front(&a, newstack(5));
+// 	dblstadd_front(&a, newstack(100));
+// 	dblstadd_front(&a, newstack(-14));
 // 	dblstadd_front(&a, newstack(6));
-// 	dblstadd_front(&a, newstack(7));
-// 	dblstadd_front(&a, newstack(8));
-
-	
+// 	dblstadd_front(&a, newstack(848));
+// 	dblstadd_front(&a, newstack(15));
+// 	indexing(&a);
+// 	print_stack(a);
+// 	complex(&a, &b);
+// 	print_stack(a);
+// 	printf("%b %b %b %b %b %b\n", 3,4,5,6,7,8);
 // }

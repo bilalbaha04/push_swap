@@ -6,47 +6,39 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 09:24:59 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/25 16:34:29 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/28 21:41:36 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int chunking(t_stack **stack, int *size)
+int chunking(int size)
 {
 	int i;
-	t_stack *save;
 
-	if (!*stack)
-		return (0);
-	save = *stack;
-	*size = 1;
-	while ((*stack)->next)
-	{
-		*stack = (*stack)->next;
-		*size += 1;
-	}
 	i = 0;
-	while (i * i < *size)
+	while (i * i < size)
 		i++;
-	if (i != *size)
+	if (i != size)
 		i--;
-	*stack = save;
 	return (i);
 }
-void	indexing(t_stack **head)
+int	indexing(t_stack **head)
 {
 	t_stack	*lst;
 	t_stack	*cmp;
 	int		index;
+	int		size;
 
 	if (!*head)
-		return;
+		return (0);
 	cmp = *head;
+	size = 0;
 	while (cmp)
 	{
 		lst = *head;
 		index = 0;
+		size++;
 		while (lst)
 		{
 			if (cmp->content > lst->content)
@@ -56,6 +48,7 @@ void	indexing(t_stack **head)
 		cmp->index = index;
 		cmp = cmp->next;
 	}
+	return (size);
 }
 // int main(void)
 // {

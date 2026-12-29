@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:27 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/25 16:36:30 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/29 01:37:22 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ int main(int ac, char **av)
 	t_stack	*stack_A;
 	t_stack	*stack_B;
 	int		i;
+	int		size;
 	
 	if (ac < 2)
 		return (0);
@@ -85,12 +86,13 @@ int main(int ac, char **av)
 		write(2 ,"Error\n", 6);
 		return (0);	
 	}
+	size = indexing(&stack_A);
 	if (strategy == 's')
 		simple(&stack_A, &stack_B);
 	else if (strategy == 'm')
-		medium(&stack_A, &stack_B);
+		medium(&stack_A, &stack_B, size);
 	else if (strategy == 'c')
-		complex(&stack_A, &stack_B);
+		complex(&stack_A, &stack_B, size);
 	else
 		adaptive(&stack_A, &stack_B);
 	print_stack(stack_A);

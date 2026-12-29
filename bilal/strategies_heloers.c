@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 12:21:47 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/25 17:34:21 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/29 01:43:46 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,12 +33,22 @@ int    push_b(t_stack **a, t_stack **b, int size)
 			else
 				rrb(b);
 		}
-		*b = index->next;
-		if (!pa(a, &index))
+		if (!pa(a, b))
 			return (0);
 		size--;
-		index = *b;
 		count = 0;
 	}
 	return (1);
+}
+int	count_bits(int n)
+{
+	int	i;
+	
+	i = 0;
+	while (0 < n)
+	{
+		n = n / 2;
+		i++;
+	}
+	return (i);
 }
