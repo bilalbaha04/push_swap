@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: zodiac <zodiac@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:27 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/22 06:38:08 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/25 16:09:38 by zodiac           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ int main(int ac, char **av)
 	t_stack	*stack_A;
 	t_stack	*stack_B;
 	int		i;
+	
 	
 	if (ac < 2)
 		return (0);
@@ -85,6 +86,8 @@ int main(int ac, char **av)
 		write(2 ,"Error\n", 6);
 		return (0);	
 	}
+	//printf("stack a befor operation \n");
+	//print_stack(stack_A);
 	if (strategy == 's')
 		simple(&stack_A, &stack_B);
 	else if (strategy == 'm')
@@ -93,12 +96,13 @@ int main(int ac, char **av)
 		complex(&stack_A, &stack_B);
 	else
 		adaptive(&stack_A, &stack_B);
-	printf("stack a befor operation \n");
-	print_stack(stack_A),
-	printf("\nstack b \n");
-	rra(&stack_A);
-	printf("\nstack a after operation \n");
-	print_stack(stack_A);
+	
+	// printf("\nstack a after operation \n");
+	// print_stack(stack_A);
+	// printf("stack b\n");
+	// print_stack(stack_B);
+	// if(!stack_B)
+	// 	printf("test passed\n");
 	stack_clear(stack_A);
 	stack_clear(stack_B);
    return (0);

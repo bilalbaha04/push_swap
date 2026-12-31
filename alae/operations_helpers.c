@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   op_helpers.c                                       :+:      :+:    :+:   */
+/*   operations_helpers.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: zodiac <zodiac@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 08:36:18 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/22 06:43:31 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/25 17:26:43 by zodiac           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,11 +61,12 @@ void	dblstadd_front(t_stack **lst, t_stack *new)
 void    print_stack(t_stack *lst)
 {
     int i;
-
     i = 0;
+    if(lst)
+        return;
     while (lst)
     {
-        printf("stack %d = %d address is %p\n",i, lst->content, lst);
+        printf("stack %d = %d address is %p\n",lst->index, lst->content, lst);
         i++;
         lst = lst->next;
     }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: zodiac <zodiac@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:20 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/22 10:37:21 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/26 20:02:29 by zodiac           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,6 @@ int					count_nodes(t_stack *lst);
 void				dblstadd_front(t_stack **lst, t_stack *new);
 int 				pa(t_stack **stack_a, t_stack **stack_b);
 int 				pb(t_stack **stack_a, t_stack **stack_b);
-int 				call_pa_pb(t_stack **from, t_stack **to);
 int 				rra(t_stack **head);
 int 				rrr(t_stack **stack_a, t_stack **stack_b);
 int 				ra(t_stack **head);
@@ -52,9 +51,14 @@ int 				rb(t_stack **head);
 int 				rra(t_stack **head);
 int 				rrb(t_stack **head);
 int					chunk_count(t_stack **stack, int *size);
-
-
-
+void				move_min_to_top(t_stack **stack_a, int min_position, int size);
+int 				stack_size(t_stack *head);
+t_stack 			*find_min(t_stack *head, int *min_position);
+int 				is_sorted(t_stack *head);
+int get_chunk_size(int size);
+void assign_index(t_stack *head);
+void push_chunk(t_stack **stack_a, t_stack **stack_b, int start, int end);
+void push_back_to_a(t_stack **stack_a, t_stack **stack_b,int total_size);
 
 
 void    print_stack(t_stack *lst);
