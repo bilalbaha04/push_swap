@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 08:10:58 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/25 18:22:23 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/30 05:37:25 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 int call_pa_pb(t_stack **from, t_stack **to)
 {
-	//sat sefy rany qadit hed l'function wlat khdama.
 	t_stack *swap_node;
 
 	if(!from || !*from || !to)
@@ -30,19 +29,23 @@ int call_pa_pb(t_stack **from, t_stack **to)
 	return(1);
 }
 
-int pa(t_stack **stack_a, t_stack **stack_b)
+int pa(t_stack **stack_a, t_stack **stack_b, ops *pa_op)
 {
 	if (call_pa_pb(stack_b, stack_a) == 0)
 		return (0);
 	ft_printf("pa\n");
+	if (pa_op)
+		pa_op->pa++;
 	return(1);
 }
 
-int pb(t_stack **stack_a, t_stack **stack_b)
+int pb(t_stack **stack_a, t_stack **stack_b, ops *pb_op)
 {
 	if (call_pa_pb(stack_a, stack_b) == 0)
 		return (0);
 	ft_printf("pb\n");
+	if (pb_op)
+		pb_op->pb++;
 	return(1);
 }
 
@@ -70,19 +73,23 @@ static int call_ra_rb(t_stack **head)
 	*head = new_head;
 	return(1);
 }
-int ra(t_stack **head)
+int ra(t_stack **head, ops *ra_op)
 {
 	if (!call_ra_rb(head))
 		return (0);
 	ft_printf("ra\n");
+	if (ra_op)
+		ra_op->ra++;
 	return(1);
 }
 
-int rb(t_stack **head)
+int rb(t_stack **head, ops *rb_op)
 {
 	if (!call_ra_rb(head))
 		return (0);
 	ft_printf("rb\n");
+	if (rb_op)
+		rb_op->rb++;
 	return(1);
 }
 
@@ -103,14 +110,24 @@ static	int	call_rra_rrb(t_stack **head)
 	return(call_pa_pb(&last, head));
 }
 
-int rrb(t_stack **head)
+int rrb(t_stack **head, ops *rrb_op)
 {
-	return(call_rra_rrb(head));
+	if (!call_rra_rrb(head))
+		return (0);
+	ft_printf("rrb\n");
+	if (rrb_op)
+		rrb_op->rrb++;
+	return(0);
 }
 
-int rra(t_stack **head)
+int rra(t_stack **head, ops *rra_op)
 {
-	return(call_rra_rrb(head));
+	if (!call_rra_rrb(head))
+		return (0);
+	ft_printf("rra\n");
+	if (rra_op)
+	rra_op->rra++;
+	return(0);
 }
 // this write by alae this for sa and sb
 static int call_sa_sb(t_stack **head)
@@ -131,61 +148,55 @@ static int call_sa_sb(t_stack **head)
 	return(1);
 }
 
-int sa(t_stack **head)
+int sa(t_stack **head, ops *sa_op)
 {
-	return(call_sa_sb(head));
+	if (!call_sa_sb(head))
+		return (0);
+	ft_printf("sa\n");
+	if (sa_op)
+		sa_op->sa++;
+	return(0);
 }
 
-int sb(t_stack **head)
+int sb(t_stack **head, ops *sb_op)
 {
-	return(call_sa_sb(head));
+	if (!call_sa_sb(head))
+		return (0);
+	ft_printf("sb\n");
+	if (sb_op)
+		sb_op->sb++;
+	return(0);
 }
 
-int rrr(t_stack **stack_a, t_stack **stack_b)
-{
-	int change;
-	change = 0;
-	change += rra(stack_a);
-	change += rrb(stack_b);
-	return(change > 0);
-}
-
-int rr(t_stack **stack_a, t_stack **stack_b)
-{
-	int change;
-	change = 0;
-	change += ra(stack_a);
-	change += rb(stack_b);
-
-	return(change > 0);
-}
-int ss(t_stack **stack_a, t_stack **stack_b)
+int rrr(t_stack **stack_a, t_stack **stack_b, ops *rrr_op)
 {
 	int change;
-	change = 0;
-	change += sa(stack_a);
-	change += sb(stack_b);
-	return(change > 0);
-}
-
-// #include <stdio.h>
-// int main()
-// {
-// 	t_stack *stack_a;
-// 	t_stack *stack_b;
-// 	stack_a = newstack(1);
-// 	add_dblst(&stack_a,newstack(2));
-// 	add_dblst(&stack_a,newstack(3));
-// 	add_dblst(&stack_a,newstack(10));
-// 	add_dblst(&stack_a,newstack(20));
-
 	
-// 	pb(&stack_a,&stack_b);
-// 	printf("this's stack a\n");
-// 	print_stack(stack_a);
-// 	printf("\nthis's stack b\n");
-// 	print_stack(stack_b);
-// 	return(0);
+	change = 0;
+	change += rra(stack_a, 0);
+	change += rrb(stack_b, 0);
+	rrr_op->rrr++;
+	return(change > 0);
+}
 
-// }
+int rr(t_stack **stack_a, t_stack **stack_b, ops *rr_op)
+{
+	int change;
+	
+	change = 0;
+	change += ra(stack_a, 0);
+	change += rb(stack_b, 0);
+	rr_op->rr++;
+	return(change > 0);
+}
+int ss(t_stack **stack_a, t_stack **stack_b, ops *ss_op)
+{
+	int change;
+	
+	change = 0;
+	change += sa(stack_a, 0);
+	change += sb(stack_b, 0);
+	ss_op->ss++;
+	return(change > 0);
+}
 

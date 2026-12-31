@@ -6,7 +6,7 @@
 /*   By: bbaha <bbaha@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 01:07:27 by bbaha             #+#    #+#             */
-/*   Updated: 2026/12/29 01:37:22 by bbaha            ###   ########.fr       */
+/*   Updated: 2026/12/31 06:48:53 by bbaha            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,10 @@ int main(int ac, char **av)
 	t_stack	*stack_B;
 	int		i;
 	int		size;
-	
+	double	dis;
+	ops operations;
+	stra smca;
+
 	if (ac < 2)
 		return (0);
 	i = 1;
@@ -79,7 +82,7 @@ int main(int ac, char **av)
 		if (bench != 'b')
 			strategy = bench;
 	}
-	
+	initialization(&operations, &smca);
 	stack_A = add_stack(ac - i, av + i);
 	if (!stack_A)
 	{
@@ -87,15 +90,19 @@ int main(int ac, char **av)
 		return (0);	
 	}
 	size = indexing(&stack_A);
+	dis = compute_disorder(&stack_A);
+	// printf("%f\n", );
 	if (strategy == 's')
-		simple(&stack_A, &stack_B);
+		simple(&stack_A, &stack_B, &smca, &operations);
 	else if (strategy == 'm')
-		medium(&stack_A, &stack_B, size);
+		medium(&stack_A, &stack_B, size, &smca, &operations);
 	else if (strategy == 'c')
-		complex(&stack_A, &stack_B, size);
+		complex(&stack_A, &stack_B, size, &smca, &operations);
 	else
-		adaptive(&stack_A, &stack_B);
+		adaptive(&stack_A, &stack_B, size, &smca, &operations);
 	print_stack(stack_A);
+	if (bench == 'b')
+		ft_bench(&operations, &smca, dis);
 	stack_clear(stack_A);
 	stack_clear(stack_B);
    return (0);
